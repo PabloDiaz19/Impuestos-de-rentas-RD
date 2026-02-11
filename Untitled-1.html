@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impuesto</title>
+</head>
+<body>
+    <h1>Calcular impuesto sobre la renta</h1>
+    
+    <label for="salario">Salario Anual (RD$):</label>
+    <input type="number" id="salario" placeholder="Ingrese su salario anual" value="0">
+    <button onclick="calcularISR()">Calcular</button>
+    
+    <h2>Resultado:</h2>
+    <p><strong>Salario Anual:</strong> <span id="resultSalario">RD$ 0.00</span></p>
+    <p><strong>Impuesto a Pagar:</strong> <span id="resultISR">RD$ 0.00</span></p>
+    <p><strong>Salario Neto:</strong> <span id="resultNeto">RD$ 0.00</span></p>
+    
+    <script>
+        function calcularISR() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            
+            // Escala de ISR República Dominicana (aproximada)
+            let impuesto = 0;
+            
+            if (salario <= 416200) {
+                impuesto = 0; // Exento
+            } else if (salario <= 624329) {
+                impuesto = (salario - 416200) * 0.15;
+            } else if (salario <= 832458) {
+                impuesto = 31218.75 + (salario - 624329) * 0.20;
+            } else if (salario <= 2488375) {
+                impuesto = 83044.55 + (salario - 832458) * 0.25;
+            } else {
+                impuesto = 497734.80 + (salario - 2488375) * 0.27;
+            }
+            
+            const neto = salario - impuesto;
+            
+            document.getElementById('resultSalario').textContent = 'RD$ ' + salario.toLocaleString('es-DO', {minimumFractionDigits: 2});
+            document.getElementById('resultISR').textContent = 'RD$ ' + impuesto.toLocaleString('es-DO', {minimumFractionDigits: 2});
+            document.getElementById('resultNeto').textContent = 'RD$ ' + neto.toLocaleString('es-DO', {minimumFractionDigits: 2});
+        }
+    </script>
+    <img src="c:\Users\E00011~1\AppData\Local\Temp\3a714cd78b8b078dc69298fc7bd557d0.gif" alt="">
+</body>
+</html>
